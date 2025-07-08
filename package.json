@@ -11,6 +11,14 @@
     "test:report": "playwright show-report",
     "test:home": "playwright test tests/homepage.spec.ts",
     "test:login": "playwright test tests/loginpage.spec.ts",
+    "test:api": "playwright test tests/api/",
+    "test:api:auth": "playwright test tests/api/auth.api.spec.ts",
+    "test:api:staging": "TEST_ENV=staging playwright test tests/api/",
+    "test:api:production": "TEST_ENV=production playwright test tests/api/",
+    "test:api:discovery": "playwright test tests/api/swagger-discovery.spec.ts",
+    "api:discover": "npx ts-node scripts/discover-api.ts",
+    "api:discover:staging": "TEST_ENV=staging npx ts-node scripts/discover-api.ts",
+    "api:discover:production": "TEST_ENV=production npx ts-node scripts/discover-api.ts",
     "allure:generate": "allure generate allure-results --clean -o allure-report",
     "allure:open": "allure open allure-report",
     "allure:serve": "allure serve allure-results",
@@ -25,8 +33,12 @@
   "devDependencies": {
     "@playwright/test": "^1.53.2",
     "@types/node": "^24.0.10",
+    "@types/swagger-schema-official": "^2.0.25",
     "allure-commandline": "^2.34.1",
     "allure-playwright": "^3.3.0",
+    "axios": "^1.10.0",
+    "openapi-types": "^12.1.3",
+    "swagger-parser": "^10.0.3",
     "typescript": "^5.8.3"
   }
 }

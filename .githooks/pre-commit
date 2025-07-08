@@ -1,0 +1,36 @@
+#!/bin/sh
+
+echo "Running pre-commit checks..."
+
+# Check if TypeScript compiles without errors
+echo "Checking TypeScript compilation..."
+npx tsc --noEmit
+if [ $? -ne 0 ]; then
+    echo "❌ TypeScript compilation failed. Please fix the errors before committing."
+    exit 1
+fi
+
+# Run lint checks (if you have ESLint configured)
+# echo "Running lint checks..."
+# npm run lint
+# if [ $? -ne 0 ]; then
+#     echo "❌ Lint checks failed. Please fix the linting errors before committing."
+#     exit 1
+# fi
+
+# Check for common issues in test files
+echo "Checking test files..."
+if git diff --cached --name-only | grep -E '\.(spec|test)\.ts$'; then
+    echo "Test files modified. Consider running tests locally before committing."
+fi
+
+# Check for sensitive information
+echo "Checking for sensitive information..."
+if git diff --cached | grep -i -E '(password|secret|token|key).*=.*[a-zA-Z0-9]'; then
+    echo "⚠️  Warning: Potential sensitive information detected in commit."
+    echo "Please review and remove any actual passwords, secrets, or tokens."
+    echo "If this is test data, consider using environment variables or mock data."
+fi
+
+echo "✅ Pre-commit checks completed successfully!"
+exit 0

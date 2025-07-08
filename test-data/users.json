@@ -1,0 +1,64 @@
+{
+  "validUsers": [
+    {
+      "id": "user1",
+      "email": "testuser1@example.com",
+      "password": "ValidPassword123!",
+      "firstName": "John",
+      "lastName": "Doe",
+      "role": "user",
+      "isActive": true
+    },
+    {
+      "id": "user2",
+      "email": "testuser2@example.com",
+      "password": "AnotherPassword456!",
+      "firstName": "Jane",
+      "lastName": "Smith",
+      "role": "admin",
+      "isActive": true
+    }
+  ],
+  "invalidUsers": [
+    {
+      "id": "invalid1",
+      "email": "invalid@example.com",
+      "password": "wrongpassword",
+      "expectedError": "Invalid credentials"
+    },
+    {
+      "id": "invalid2",
+      "email": "notanemail",
+      "password": "ValidPassword123!",
+      "expectedError": "Please enter a valid email address"
+    },
+    {
+      "id": "invalid3",
+      "email": "",
+      "password": "",
+      "expectedError": "Email and password are required"
+    }
+  ],
+  "testAccounts": {
+    "staging": {
+      "admin": {
+        "email": "admin@staging.com",
+        "password": "StagingAdmin123!"
+      },
+      "user": {
+        "email": "user@staging.com",
+        "password": "StagingUser123!"
+      }
+    },
+    "production": {
+      "admin": {
+        "email": "admin@production.com",
+        "password": "ProductionAdmin123!"
+      },
+      "user": {
+        "email": "user@production.com",
+        "password": "ProductionUser123!"
+      }
+    }
+  }
+}

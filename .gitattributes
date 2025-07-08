@@ -1,0 +1,30 @@
+# Set default line endings to LF for all files
+* text=auto eol=lf
+
+# Ensure these files always have LF line endings
+*.ts text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+
+# Exclude from language detection
+screenshots/* linguist-generated=true
+allure-results/* linguist-generated=true
+allure-report/* linguist-generated=true
+test-results/* linguist-generated=true
+playwright-report/* linguist-generated=true
+node_modules/* linguist-vendored=true
+
+# Mark as documentation
+docs/* linguist-documentation=true
+*.md linguist-documentation=true
