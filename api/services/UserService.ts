@@ -1,5 +1,5 @@
-import { APIClient } from '../APIClient';
-import { allure } from 'allure-playwright';
+import { APIClient, APIResponse } from '../APIClient';
+import { step, description, tag, severity, epic, feature, story, parameter, attachment } from 'allure-js-commons';
 
 export interface User {
   id: string;
@@ -34,85 +34,85 @@ export class UserService {
   }
 
   async getUserProfile(token: string): Promise<User> {
-    await allure.step('Get user profile', async () => {
+    await step('Get user profile', async () => {
       this.apiClient.setAuthToken(token);
     });
 
     const response = await this.apiClient.get<User>('/users/profile');
     
-    await allure.step('User profile retrieved', async () => {
-      await allure.parameter('Status Code', response.status);
-      await allure.parameter('User ID', response.data.id);
-      await allure.parameter('Email', response.data.email);
+    await step('User profile retrieved', async () => {
+      await parameter('Status Code', String(response.status));
+      await parameter('User ID', String(response.data.id));
+      await parameter('Email', String(response.data.email));
     });
 
     return response.data;
   }
 
   async updateUserProfile(token: string, updates: UpdateUserRequest): Promise<User> {
-    await allure.step('Update user profile', async () => {
+    await step('Update user profile', async () => {
       this.apiClient.setAuthToken(token);
-      await allure.parameter('Updates', JSON.stringify(updates));
+      await parameter('Updates', JSON.stringify(updates));
     });
 
     const response = await this.apiClient.patch<User>('/users/profile', updates);
     
-    await allure.step('User profile updated', async () => {
-      await allure.parameter('Status Code', response.status);
-      await allure.parameter('Updated User ID', response.data.id);
+    await step('User profile updated', async () => {
+      await parameter('Status Code', String(response.status));
+      await parameter('Updated User ID', String(response.data.id));
     });
 
     return response.data;
   }
 
   async getAllUsers(token: string, page: number = 1, limit: number = 10): Promise<UserListResponse> {
-    await allure.step(`Get all users (page ${page}, limit ${limit})`, async () => {
+    await step(`Get all users (page ${page}, limit ${limit})`, async () => {
       this.apiClient.setAuthToken(token);
-      await allure.parameter('Page', page);
-      await allure.parameter('Limit', limit);
+      await parameter('Page', String(page));
+      await parameter('Limit', String(limit));
     });
 
     const response = await this.apiClient.get<UserListResponse>('/users', {
       params: { page, limit }
     });
     
-    await allure.step('Users list retrieved', async () => {
-      await allure.parameter('Status Code', response.status);
-      await allure.parameter('Total Users', response.data.total);
-      await allure.parameter('Users on Page', response.data.users.length);
+    await step('Users list retrieved', async () => {
+      await parameter('Status Code', String(response.status));
+      await parameter('Total Users', String(response.data.total));
+      await parameter('Users on Page', String(response.data.users.length));
     });
 
     return response.data;
   }
 
   async getUserById(token: string, userId: string): Promise<User> {
-    await allure.step(`Get user by ID: ${userId}`, async () => {
+    await step(`Get user by ID: ${userId}`, async () => {
       this.apiClient.setAuthToken(token);
-      await allure.parameter('User ID', userId);
+      await parameter('User ID', String(userId));
     });
 
     const response = await this.apiClient.get<User>(`/users/${userId}`);
     
-    await allure.step('User retrieved by ID', async () => {
-      await allure.parameter('Status Code', response.status);
-      await allure.parameter('Email', response.data.email);
-      await allure.parameter('Role', response.data.role);
+    await step('User retrieved by ID', async () => {
+      await parameter('Status Code', String(response.status));
+      await parameter('Email', String(response.data.email));
+      await parameter('Role', String(response.data.role));
     });
 
     return response.data;
   }
 
   async deleteUser(token: string, userId: string): Promise<{ success: boolean; message: string }> {
-    await allure.step(`Delete user: ${userId}`, async () => {
+    await step(`Delete user: ${userId}`, async () => {
       this.apiClient.setAuthToken(token);
-      await allure.parameter('User ID', userId);
+      await parameter('User ID', String(userId));
     });
 
     const response = await this.apiClient.delete(`/users/${userId}`);
     
-    await allure.step('User deletion response', async () => {
-      await allure.parameter('Status Code', response.status);
-      await allure.parameter('Success', response.status === 200);
+    await step('User deletion response', async () => {
+      await parameter('Status Code', String(response.status));
+      await parameter('Success', String(response.status === 200));
     });
 
     return {
@@ -122,35 +122,35 @@ export class UserService {
   }
 
   async updateUserRole(token: string, userId: string, newRole: string): Promise<User> {
-    await allure.step(`Update user role: ${userId} to ${newRole}`, async () => {
+    await step(`Update user role: ${userId} to ${newRole}`, async () => {
       this.apiClient.setAuthToken(token);
-      await allure.parameter('User ID', userId);
-      await allure.parameter('New Role', newRole);
+      await parameter('User ID', String(userId));
+      await parameter('New Role', String(newRole));
     });
 
     const response = await this.apiClient.patch<User>(`/users/${userId}/role`, { role: newRole });
     
-    await allure.step('User role updated', async () => {
-      await allure.parameter('Status Code', response.status);
-      await allure.parameter('Updated Role', response.data.role);
+    await step('User role updated', async () => {
+      await parameter('Status Code', String(response.status));
+      await parameter('Updated Role', String(response.data.role));
     });
 
     return response.data;
   }
 
   async searchUsers(token: string, query: string): Promise<User[]> {
-    await allure.step(`Search users: ${query}`, async () => {
+    await step(`Search users: ${query}`, async () => {
       this.apiClient.setAuthToken(token);
-      await allure.parameter('Search Query', query);
+      await parameter('Search Query', String(query));
     });
 
     const response = await this.apiClient.get<User[]>('/users/search', {
       params: { q: query }
     });
     
-    await allure.step('User search completed', async () => {
-      await allure.parameter('Status Code', response.status);
-      await allure.parameter('Results Count', response.data.length);
+    await step('User search completed', async () => {
+      await parameter('Status Code', String(response.status));
+      await parameter('Results Count', String(response.data.length));
     });
 
     return response.data;

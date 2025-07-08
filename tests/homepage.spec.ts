@@ -1,5 +1,5 @@
 import { test, expect, Page } from '@playwright/test';
-import { allure } from 'allure-playwright';
+import { step, description, tag, severity, epic, feature, story, parameter, attachment } from 'allure-js-commons';
 import { HomePage } from '../pages/HomePage';
 
 test.describe('Home Page Tests', () => {
@@ -11,14 +11,14 @@ test.describe('Home Page Tests', () => {
   });
 
   test('should load the home page successfully', async () => {
-    await allure.description('Verify that the home page loads successfully with a valid title');
-    await allure.tag('smoke', 'homepage');
-    await allure.severity('critical');
-    await allure.epic('Web Application');
-    await allure.feature('Home Page');
-    await allure.story('Page Loading');
+    await description('Verify that the home page loads successfully with a valid title');
+    await tag("multiple-tags");
+    await severity('critical');
+    await epic('Web Application');
+    await feature('Home Page');
+    await story('Page Loading');
     
-    await allure.step('Get page title', async () => {
+    await step('Get page title', async () => {
       const title = await homePage.getPageTitle();
       expect(title).toBeTruthy();
       expect(title.length).toBeGreaterThan(0);

@@ -1,5 +1,5 @@
-import { APIClient } from '../APIClient';
-import { allure } from 'allure-playwright';
+import { APIClient, APIResponse } from '../APIClient';
+import { step, description, tag, severity, epic, feature, story, parameter, attachment } from 'allure-js-commons';
 
 export interface LoginRequest {
   email: string;
@@ -44,82 +44,82 @@ export class AuthService {
   }
 
   async login(credentials: LoginRequest): Promise<LoginResponse> {
-    await allure.step(`Login with email: ${credentials.email}`, async () => {
-      await allure.parameter('Email', credentials.email);
-      await allure.parameter('Password', '***hidden***');
+    await step(`Login with email: ${credentials.email}`, async () => {
+      await parameter('Email', String(credentials.email));
+      await parameter('Password', String('***hidden***'));
     });
 
     const response = await this.apiClient.post<LoginResponse>('/auth/login', credentials);
     
-    await allure.step('Login response received', async () => {
-      await allure.parameter('Status Code', response.status);
-      await allure.parameter('Response Time', `${Date.now()}ms`);
+    await step('Login response received', async () => {
+      await parameter('Status Code', String(response.status));
+      await parameter('Response Time', `${Date.now()}ms`);
     });
 
     return response.data;
   }
 
   async register(userData: RegisterRequest): Promise<RegisterResponse> {
-    await allure.step(`Register new user: ${userData.email}`, async () => {
-      await allure.parameter('Email', userData.email);
-      await allure.parameter('First Name', userData.firstName);
-      await allure.parameter('Last Name', userData.lastName);
+    await step(`Register new user: ${userData.email}`, async () => {
+      await parameter('Email', String(userData.email));
+      await parameter('First Name', String(userData.firstName));
+      await parameter('Last Name', String(userData.lastName));
     });
 
     const response = await this.apiClient.post<RegisterResponse>('/auth/register', userData);
     
-    await allure.step('Registration response received', async () => {
-      await allure.parameter('Status Code', response.status);
-      await allure.parameter('Success', response.data.success);
+    await step('Registration response received', async () => {
+      await parameter('Status Code', String(response.status));
+      await parameter('Success', String(response.data.success));
     });
 
     return response.data;
   }
 
   async logout(token: string): Promise<void> {
-    await allure.step('Logout user', async () => {
+    await step('Logout user', async () => {
       this.apiClient.setAuthToken(token);
     });
 
     await this.apiClient.post('/auth/logout');
     
-    await allure.step('User logged out successfully', async () => {
+    await step('User logged out successfully', async () => {
       this.apiClient.removeAuthToken();
     });
   }
 
   async validateToken(token: string): Promise<boolean> {
-    await allure.step('Validate authentication token', async () => {
+    await step('Validate authentication token', async () => {
       this.apiClient.setAuthToken(token);
     });
 
     try {
       const response = await this.apiClient.get('/auth/validate');
       
-      await allure.step('Token validation response', async () => {
-        await allure.parameter('Status Code', response.status);
-        await allure.parameter('Valid', response.status === 200);
+      await step('Token validation response', async () => {
+        await parameter('Status Code', String(response.status));
+        await parameter('Valid', String(response.status === 200));
       });
 
       return response.status === 200;
     } catch (error) {
-      await allure.step('Token validation failed', async () => {
-        await allure.parameter('Error', String(error));
+      await step('Token validation failed', async () => {
+        await parameter('Error', String(error));
       });
       return false;
     }
   }
 
   async resetPassword(email: string): Promise<{ success: boolean; message: string }> {
-    await allure.step(`Request password reset for: ${email}`, async () => {
-      await allure.parameter('Email', email);
+    await step(`Request password reset for: ${email}`, async () => {
+      await parameter('Email', String(email));
     });
 
     const response = await this.apiClient.post('/auth/reset-password', { email });
     
-    await allure.step('Password reset response', async () => {
-      await allure.parameter('Status Code', response.status);
-      await allure.parameter('Message', response.data.message);
+    await step('Password reset response', async () => {
+      await parameter('Status Code', String(response.status));
+      await parameter('Message', String(response.data.message));
     });
 
     return response.data;
