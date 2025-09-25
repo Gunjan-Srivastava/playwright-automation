@@ -1,0 +1,50 @@
+{
+  "name": "rubicotech-playwright-tests",
+  "version": "1.0.0",
+  "description": "Comprehensive Playwright testing framework for Rubico Tech website usability testing",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report",
+    "test:mobile": "playwright test --project=mobile",
+    "test:chrome": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:safari": "playwright test --project=webkit",
+    "test:accessibility": "playwright test tests/accessibility/",
+    "test:usability": "playwright test tests/usability/",
+    "test:performance": "playwright test tests/performance/",
+    "test:visual": "playwright test tests/visual/",
+    "install:browsers": "playwright install",
+    "lint": "eslint tests/ pages/ utils/",
+    "lint:fix": "eslint tests/ pages/ utils/ --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "keywords": [
+    "playwright",
+    "testing",
+    "automation",
+    "usability",
+    "rubicotech",
+    "e2e"
+  ],
+  "author": "Your Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0",
+    "axe-playwright": "^2.0.0",
+    "lighthouse": "^11.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.0"
+  }
+}

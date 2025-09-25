@@ -1,0 +1,37 @@
+{
+  "cookies": [
+    {
+      "name": "__cf_bm",
+      "value": "_MiPJ6s1l61m8IZ1pRaLqpoT45Q681tvT_lRJAGT0VE-1758793751-1.0.1.1-Gm3zs0vftiLG.11w4lOrLX.lE4E3.r5tUNqSZVWR0SGQ33ipkTM9mv3O5iLyhjLMaAwflfSH2302Fh2NIUsQoRj.nP75jLAF2L0IZMum_D8",
+      "domain": ".rubicotech.in",
+      "path": "/",
+      "expires": 1758795551.269224,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "cf_clearance",
+      "value": "R8fKF2kASIWuE2x_ELJ.yC6jHIXwZp14J0JAT.JSEVE-1758793752-1.2.1.1-h255wjo3Bm56j4.ftKjkL.Z_FFve1oII6f2q6C__qG6ElO8JtJUhak_jTVC1MYv.kS6vg.BiepUw20GWx.8XJL0976NHphs2GhXrIXY2sGqKZ1wFl64G0TUCswck.A2nusSa_3P3uzWWNRxkhrDNSVn8RqTC1RrGO9BkhVfb.0WHzJ6LOmvVw_OgS9MQS4OQkL3BsNBOsgynXa..Mp1ZRQV__oAJj9T8rCzHsUTXNiw",
+      "domain": ".rubicotech.in",
+      "path": "/",
+      "expires": 1790329752.704701,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None",
+      "partitionKey": "https://rubicotech.in",
+      "_crHasCrossSiteAncestor": false
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://www.google.com",
+      "localStorage": [
+        {
+          "name": "rc::a",
+          "value": "MzBrNGY5YTg0ejk5"
+        }
+      ]
+    }
+  ]
+}
