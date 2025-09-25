@@ -1,22 +1,22 @@
 {
-<<<<<<< HEAD
   "name": "rubicotech-playwright-tests",
   "version": "1.0.0",
   "description": "Comprehensive Playwright testing framework for Rubico Tech website usability testing",
-=======
-  "name": "playwright-automation",
-  "version": "1.0.0",
-  "description": "",
->>>>>>> 063afb85181e5a23ce105fa4105a0df55f0ea339
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",
-<<<<<<< HEAD
     "test:debug": "playwright test --debug",
     "test:ui": "playwright test --ui",
     "test:report": "playwright show-report",
-    "test:mobile": "playwright test --project=mobile",
+    "test:home": "playwright test tests/homepage.spec.ts",
+    "test:login": "playwright test tests/loginpage.spec.ts",
+    "test:api": "playwright test tests/api/",
+    "test:api:auth": "playwright test tests/api/auth.api.spec.ts",
+    "test:api:staging": "TEST_ENV=staging playwright test tests/api/",
+    "test:api:production": "TEST_ENV=production playwright test tests/api/",
+    "test:api:discovery": "playwright test tests/api/swagger-discovery.spec.ts",
+    "test:mobile": "playwright test --project='Mobile Chrome'",
     "test:chrome": "playwright test --project=chromium",
     "test:firefox": "playwright test --project=firefox",
     "test:safari": "playwright test --project=webkit",
@@ -24,6 +24,15 @@
     "test:usability": "playwright test tests/usability/",
     "test:performance": "playwright test tests/performance/",
     "test:visual": "playwright test tests/visual/",
+    "api:discover": "npx ts-node scripts/discover-api.ts",
+    "api:discover:staging": "TEST_ENV=staging npx ts-node scripts/discover-api.ts",
+    "api:discover:production": "TEST_ENV=production npx ts-node scripts/discover-api.ts",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "allure:serve": "allure serve allure-results",
+    "test:allure": "npm run test && npm run allure:generate && npm run allure:open",
+    "clean:reports": "rm -rf allure-results allure-report test-results playwright-report",
+    "test:ci": "npm run clean:reports && playwright test --reporter=allure-playwright,junit",
     "install:browsers": "playwright install",
     "lint": "eslint tests/ pages/ utils/",
     "lint:fix": "eslint tests/ pages/ utils/ --fix",
@@ -36,60 +45,31 @@
     "automation",
     "usability",
     "rubicotech",
-    "e2e"
+    "e2e",
+    "api"
   ],
   "author": "Your Team",
   "license": "MIT",
-  "devDependencies": {
-    "@playwright/test": "^1.40.0",
-    "@types/node": "^20.0.0",
-    "typescript": "^5.0.0",
-    "@typescript-eslint/eslint-plugin": "^6.0.0",
-    "@typescript-eslint/parser": "^6.0.0",
-    "eslint": "^8.0.0",
-    "prettier": "^3.0.0",
-    "axe-playwright": "^2.0.0",
-    "lighthouse": "^11.0.0"
-  },
-  "dependencies": {
-    "dotenv": "^16.0.0"
-  }
-}
-=======
-    "test:ui": "playwright test --ui",
-    "test:debug": "playwright test --debug",
-    "test:report": "playwright show-report",
-    "test:home": "playwright test tests/homepage.spec.ts",
-    "test:login": "playwright test tests/loginpage.spec.ts",
-    "test:api": "playwright test tests/api/",
-    "test:api:auth": "playwright test tests/api/auth.api.spec.ts",
-    "test:api:staging": "TEST_ENV=staging playwright test tests/api/",
-    "test:api:production": "TEST_ENV=production playwright test tests/api/",
-    "test:api:discovery": "playwright test tests/api/swagger-discovery.spec.ts",
-    "api:discover": "npx ts-node scripts/discover-api.ts",
-    "api:discover:staging": "TEST_ENV=staging npx ts-node scripts/discover-api.ts",
-    "api:discover:production": "TEST_ENV=production npx ts-node scripts/discover-api.ts",
-    "allure:generate": "allure generate allure-results --clean -o allure-report",
-    "allure:open": "allure open allure-report",
-    "allure:serve": "allure serve allure-results",
-    "test:allure": "npm run test && npm run allure:generate && npm run allure:open",
-    "clean:reports": "rm -rf allure-results allure-report test-results playwright-report",
-    "test:ci": "npm run clean:reports && playwright test --reporter=allure-playwright,junit"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.53.2",
     "@types/node": "^24.0.10",
     "@types/swagger-schema-official": "^2.0.25",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
     "allure-commandline": "^2.34.1",
+    "allure-js-commons": "^3.4.1",
     "allure-playwright": "^3.3.0",
+    "axe-playwright": "^2.0.0",
     "axios": "^1.10.0",
+    "eslint": "^8.0.0",
+    "lighthouse": "^11.0.0",
     "openapi-types": "^12.1.3",
+    "prettier": "^3.0.0",
     "swagger-parser": "^10.0.3",
     "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.0"
   }
 }
->>>>>>> 063afb85181e5a23ce105fa4105a0df55f0ea339

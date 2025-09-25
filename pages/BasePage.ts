@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import { Page, Locator, expect } from '@playwright/test';
 
 export class BasePage {
@@ -45,7 +44,8 @@ export class BasePage {
   }
 
   async goto(path: string = '') {
-    await this.page.goto(path);
+    const url = path.startsWith('http') ? path : `${path}`;
+    await this.page.goto(url);
     await this.waitForPageLoad();
   }
 
@@ -158,25 +158,8 @@ export class BasePage {
   async getCurrentUrl(): Promise<string> {
     return this.page.url();
   }
-}
-=======
-import { Page, Locator } from '@playwright/test';
 
-export class BasePage {
-  protected page: Page;
-
-  constructor(page: Page) {
-    this.page = page;
-  }
-
-  async goto(url: string): Promise<void> {
-    await this.page.goto(url);
-  }
-
-  async getTitle(): Promise<string> {
-    return await this.page.title();
-  }
-
+  // Additional utility methods from the second version
   async waitForSelector(selector: string, options: any = {}): Promise<Locator | null> {
     return await this.page.waitForSelector(selector, options);
   }
@@ -209,4 +192,3 @@ export class BasePage {
     await this.page.waitForTimeout(timeout);
   }
 }
->>>>>>> 063afb85181e5a23ce105fa4105a0df55f0ea339

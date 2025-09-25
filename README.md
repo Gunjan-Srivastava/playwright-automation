@@ -1,203 +1,293 @@
-<<<<<<< HEAD
-# Rubico Tech Website Testing Framework
+# 🎭 RubicoTech Playwright Test Automation Framework
 
-A comprehensive Playwright-based testing framework for automated usability, accessibility, performance, and visual regression testing of the Rubico Tech website.
+A comprehensive TypeScript-based Playwright automation framework for testing the RubicoTech website with advanced features including accessibility, performance, API testing, and cross-browser support.
 
 ## 🚀 Features
 
-- **Comprehensive Testing Suites**
-  - Usability & User Experience Testing
-  - Accessibility & WCAG Compliance Testing  
+- **🔧 TypeScript Support**: Full TypeScript implementation with type safety
+- **📱 Cross-Browser & Multi-Device**: Chrome, Firefox, Safari, Mobile, Tablet testing
+- **🎯 Page Object Model**: Organized, maintainable page objects architecture
+- **🔍 Comprehensive Testing**:
+  - UI/UX Testing
+  - API Testing with Swagger integration
+  - Accessibility & WCAG Compliance Testing
   - Performance & Core Web Vitals Testing
   - Visual Regression Testing
-  - Cross-browser Testing (Chrome, Firefox, Safari)
-  - Mobile & Responsive Design Testing
-
-- **Advanced Testing Capabilities**
-  - Page Object Model Architecture
-  - Multi-browser & Multi-device Testing
-  - Screenshot & Video Recording on Failures
-  - Detailed HTML & JSON Reports
-  - CI/CD Integration with GitHub Actions
-  - Lighthouse Performance Auditing
-=======
-# Playwright Automation Framework with Allure Reporting
-
-A comprehensive TypeScript-based Playwright automation framework with Page Object Model (POM) pattern, Allure reporting, and Jenkins CI/CD integration for testing [app.thefreedomfight.org](https://app.thefreedomfight.org).
-
-## 🚀 Features
-
-- **TypeScript Support**: Full TypeScript implementation with type safety
-- **Page Object Model**: Organized page objects for maintainable test code
-- **Cross-Browser Testing**: Support for Chromium, Firefox, and WebKit
-- **Mobile Testing**: Responsive design testing on various viewports
-- **Allure Reporting**: Rich test reports with steps, attachments, and analytics
-- **Jenkins Integration**: Complete CI/CD pipeline with parameterized builds
-- **Multiple Reporters**: HTML, JUnit, and Allure reports
-- **Screenshot Capture**: Automatic screenshots on failures and test steps
-- **Parallel Execution**: Run tests in parallel for faster feedback
->>>>>>> 063afb85181e5a23ce105fa4105a0df55f0ea339
+  - Responsive Design Testing
+- **📊 Multiple Reporting**: HTML, JUnit, Allure reports
+- **🎥 Rich Artifacts**: Screenshots, videos, traces on failures
+- **⚡ Parallel Execution**: Fast feedback with configurable workers
+- **🔄 CI/CD Ready**: Jenkins pipeline and GitHub Actions integration
 
 ## 📋 Prerequisites
 
 - Node.js 18 or higher
-<<<<<<< HEAD
-- npm 8 or higher
-
-## 🛠 Installation
-
-1. Clone or download this testing framework
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Install Playwright browsers:
-   ```bash
-   npm run install:browsers
-   ```
-
-4. Create environment configuration:
-   ```bash
-   cp .env.example .env
-   ```
-
-## 🔧 Configuration
-
-Edit the `.env` file to customize test settings:
-
-```env
-BASE_URL=https://rubicotech.in
-HEADED=false
-TIMEOUT=30000
-MAX_LOAD_TIME=5000
-SCREENSHOT_ON_FAILURE=true
-```
-
-## 🏃‍♂️ Running Tests
-
-### All Tests
-```bash
-npm test
-```
-
-### Specific Test Suites
-```bash
-# Usability tests
-npm run test:usability
-
-# Accessibility tests
-npm run test:accessibility
-
-# Performance tests
-npm run test:performance
-
-# Visual regression tests
-npm run test:visual
-```
-
-### Browser-Specific Tests
-```bash
-# Chrome only
-npm run test:chrome
-
-# Firefox only
-npm run test:firefox
-
-# Safari only
-npm run test:safari
-```
-
-### Mobile Testing
-```bash
-npm run test:mobile
-```
-
-### Debug Mode
-```bash
-# Run in headed mode with debugging
-npm run test:debug
-
-# Interactive UI mode
-npm run test:ui
-=======
 - npm or yarn
 - Git
 
-## 🛠️ Installation
+## ⚡ Quick Start
 
-1. Clone the repository:
 ```bash
-git clone <repository-url>
-cd playwright-automation
-```
-
-2. Install dependencies:
-```bash
+# 1. Install dependencies
 npm install
-```
 
-3. Install Playwright browsers:
-```bash
+# 2. Install Playwright browsers
 npx playwright install
+
+# 3. Run demo test to verify setup
+npx playwright test tests/demo.spec.ts --project=chromium --headed
+
+# 4. Run all tests
+npm test
 ```
 
 ## 📁 Project Structure
 
 ```
-playwright-automation/
+rubicotech-playwright-tests/
 ├── pages/                    # Page Object Models
-│   ├── BasePage.ts          # Base page with common methods
+│   ├── BasePage.ts          # Base page with common functionality
 │   ├── HomePage.ts          # Home page object
-│   └── LoginPage.ts         # Login page object
+│   ├── LoginPage.ts         # Login page object
+│   └── ...                  # Other page objects
 ├── tests/                   # Test specifications
-│   ├── utils/               # Test utilities
-│   │   └── testUtils.ts     # Helper functions
-│   ├── homepage.spec.ts     # Home page tests
-│   └── loginpage.spec.ts    # Login page tests
+│   ├── api/                 # API tests
+│   ├── accessibility/       # Accessibility tests
+│   ├── performance/         # Performance tests
+│   ├── usability/           # Usability tests
+│   ├── visual/              # Visual regression tests
+│   ├── demo.spec.ts         # Demo test (working example)
+│   └── ...                  # Other test files
+├── test-data/               # Test data and fixtures
+├── api/                     # API clients and utilities
+├── scripts/                 # Utility scripts
 ├── docs/                    # Documentation
-│   └── jenkins-setup.md     # Jenkins setup guide
-├── screenshots/             # Test screenshots
 ├── test-results/           # Test results and artifacts
-├── allure-results/         # Allure raw results
-├── allure-report/          # Generated Allure reports
+├── reports/                # Generated reports
 ├── playwright.config.ts    # Playwright configuration
 ├── tsconfig.json          # TypeScript configuration
-├── allure.config.js       # Allure configuration
-├── Jenkinsfile            # Jenkins pipeline
+├── TESTING_GUIDE.md        # Comprehensive testing guide
 └── package.json           # Project dependencies
 ```
 
 ## 🧪 Running Tests
 
-### Local Execution
+> **📖 For comprehensive testing instructions, see [TESTING_GUIDE.md](./TESTING_GUIDE.md)**
+
+### Basic Commands
 
 ```bash
 # Run all tests
 npm test
 
-# Run tests in headed mode
+# Run with visible browser
 npm run test:headed
 
-# Run specific test files
-npm run test:home
-npm run test:login
+# Interactive debugging
+npm run test:debug
 
-# Run tests with Playwright UI
+# Test UI mode
 npm run test:ui
 
-# Debug tests
-npm run test:debug
+# View test reports
+npm run test:report
 ```
 
-### With Allure Reporting
+### Quick Examples
 
 ```bash
-# Run tests and generate Allure report
-npm run test:allure
+# Demo test (recommended first run)
+npx playwright test tests/demo.spec.ts --headed
 
-# Generate Allure report only
-npm run allure:generate
+# Chrome only
+npx playwright test --project=chromium
+
+# Mobile testing
+npx playwright test --project="Mobile Chrome"
+
+# API tests
+npm run test:api
+
+# Accessibility tests
+npm run test:accessibility
+```
+
+## 📊 Available NPM Scripts
+
+| Script | Description |
+|--------|-------------|
+| `npm test` | Run all tests |
+| `npm run test:headed` | Run tests with visible browser |
+| `npm run test:debug` | Interactive debugging mode |
+| `npm run test:ui` | Playwright Test UI mode |
+| `npm run test:home` | Homepage tests |
+| `npm run test:login` | Login page tests |
+| `npm run test:api` | API tests |
+| `npm run test:accessibility` | Accessibility tests |
+| `npm run test:performance` | Performance tests |
+| `npm run test:chrome` | Chrome browser only |
+| `npm run test:firefox` | Firefox browser only |
+| `npm run test:safari` | Safari browser only |
+| `npm run test:mobile` | Mobile device testing |
+| `npm run test:report` | View HTML reports |
+| `npm run clean:reports` | Clean test reports |
+
+## 🛠️ Configuration
+
+### Environment Variables
+The framework supports environment-based testing:
+
+```bash
+# Test against staging
+TEST_ENV=staging npm test
+
+# Test against production APIs
+TEST_ENV=production npm run test:api
+```
+
+### Playwright Config
+Main configuration is in `playwright.config.ts`:
+- **Base URL**: `https://rubicotech.in`
+- **Browsers**: Chromium, Firefox, WebKit
+- **Devices**: Desktop, Mobile, Tablet
+- **Reporters**: HTML, JUnit, Line
+- **Parallel Execution**: Enabled
+- **Screenshots/Videos**: On failure
+
+## 📈 Test Categories
+
+### 🎯 **UI/E2E Tests**
+- Homepage functionality
+- Navigation and user flows
+- Form interactions
+- Cross-browser compatibility
+
+### 🔌 **API Tests**
+- Authentication endpoints
+- CRUD operations
+- Swagger/OpenAPI integration
+- Environment-specific testing
+
+### ♿ **Accessibility Tests**
+- WCAG compliance
+- Screen reader compatibility
+- Keyboard navigation
+- Color contrast validation
+
+### ⚡ **Performance Tests**
+- Page load times
+- Core Web Vitals
+- Lighthouse audits
+- Resource optimization
+
+### 👁️ **Visual Tests**
+- Screenshot comparisons
+- Layout regression detection
+- Responsive design validation
+
+## 🐛 Debugging & Troubleshooting
+
+### Common Issues
+
+**Tests not running?**
+```bash
+# Reinstall browsers
+npx playwright install --force
+
+# Check Playwright version
+npx playwright --version
+```
+
+**Browser launch issues?**
+```bash
+# Install system dependencies
+npx playwright install-deps
+
+# Run in headed mode to see errors
+npx playwright test --headed
+```
+
+**Test failures?**
+```bash
+# Enable verbose logging
+DEBUG=pw:* npx playwright test
+
+# Generate traces
+npx playwright test --trace=on
+```
+
+### Debug Tools
+- **Playwright Inspector**: `--debug` flag
+- **Test UI**: `--ui` flag  
+- **Trace Viewer**: Built-in trace analysis
+- **Screenshots**: Automatic on failures
+- **Videos**: Recorded for failed tests
+
+## 🚀 CI/CD Integration
+
+### GitHub Actions
+```yaml
+name: Playwright Tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npm run test:ci
+```
+
+### Jenkins
+See `Jenkinsfile` and `docs/jenkins-setup.md` for complete Jenkins integration.
+
+## 📚 Documentation
+
+- **[TESTING_GUIDE.md](./TESTING_GUIDE.md)** - Comprehensive testing guide
+- **[docs/jenkins-setup.md](./docs/jenkins-setup.md)** - Jenkins CI/CD setup
+- **[CONTRIBUTING.md](./CONTRIBUTING.md)** - Contribution guidelines
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/new-test`
+3. Make your changes and add tests
+4. Run tests: `npm test`
+5. Commit changes: `git commit -m 'Add new test'`
+6. Push to branch: `git push origin feature/new-test`
+7. Create a Pull Request
+
+## 📝 Current Status
+
+### ✅ Working
+- ✅ Basic Playwright setup
+- ✅ Demo tests
+- ✅ Multi-browser support
+- ✅ Mobile device testing
+- ✅ HTML reporting
+- ✅ TypeScript configuration
+
+### 🔄 In Progress
+- 🔄 Fixing merge conflicts in page objects
+- 🔄 Allure reporting integration
+- 🔄 Complete test coverage
+
+## 📞 Support
+
+For questions and support:
+- Check the [TESTING_GUIDE.md](./TESTING_GUIDE.md) for detailed instructions
+- Review test examples in `tests/demo.spec.ts`
+- Create an issue for bugs or feature requests
+
+## 📄 License
+
+MIT License - see LICENSE file for details.
+
+---
+
+**🎭 Happy Testing with Playwright!** 🚀
 
 # Serve Allure report
 npm run allure:serve
