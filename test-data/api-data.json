@@ -1,0 +1,174 @@
+{
+  "endpoints": {
+    "auth": {
+      "login": "/auth/login",
+      "register": "/auth/register",
+      "logout": "/auth/logout",
+      "validate": "/auth/validate",
+      "resetPassword": "/auth/reset-password"
+    },
+    "users": {
+      "profile": "/users/profile",
+      "list": "/users",
+      "byId": "/users/{id}",
+      "search": "/users/search",
+      "updateRole": "/users/{id}/role"
+    },
+    "health": {
+      "status": "/health",
+      "readiness": "/health/ready",
+      "liveness": "/health/live"
+    }
+  },
+  "testUsers": {
+    "admin": {
+      "email": "admin@test.com",
+      "password": "AdminPassword123!",
+      "role": "admin"
+    },
+    "user": {
+      "email": "user@test.com",
+      "password": "UserPassword123!",
+      "role": "user"
+    },
+    "moderator": {
+      "email": "moderator@test.com",
+      "password": "ModeratorPassword123!",
+      "role": "moderator"
+    }
+  },
+  "apiTestScenarios": [
+    {
+      "name": "User Registration Flow",
+      "description": "Complete user registration and verification flow",
+      "steps": [
+        {
+          "name": "Register new user",
+          "endpoint": "/auth/register",
+          "method": "POST",
+          "expectedStatus": 201
+        },
+        {
+          "name": "Login with new credentials",
+          "endpoint": "/auth/login",
+          "method": "POST",
+          "expectedStatus": 200
+        },
+        {
+          "name": "Get user profile",
+          "endpoint": "/users/profile",
+          "method": "GET",
+          "expectedStatus": 200,
+          "requiresAuth": true
+        }
+      ]
+    },
+    {
+      "name": "Admin User Management",
+      "description": "Admin operations for user management",
+      "steps": [
+        {
+          "name": "Login as admin",
+          "endpoint": "/auth/login",
+          "method": "POST",
+          "expectedStatus": 200
+        },
+        {
+          "name": "Get all users",
+          "endpoint": "/users",
+          "method": "GET",
+          "expectedStatus": 200,
+          "requiresAuth": true
+        },
+        {
+          "name": "Search users",
+          "endpoint": "/users/search",
+          "method": "GET",
+          "expectedStatus": 200,
+          "requiresAuth": true
+        }
+      ]
+    }
+  ],
+  "errorScenarios": [
+    {
+      "name": "Authentication Errors",
+      "cases": [
+        {
+          "description": "Login with invalid credentials",
+          "endpoint": "/auth/login",
+          "method": "POST",
+          "data": {
+            "email": "invalid@test.com",
+            "password": "wrongpassword"
+          },
+          "expectedStatus": 401,
+          "expectedError": "Invalid credentials"
+        },
+        {
+          "description": "Access protected endpoint without token",
+          "endpoint": "/users/profile",
+          "method": "GET",
+          "expectedStatus": 401,
+          "expectedError": "Unauthorized"
+        },
+        {
+          "description": "Register with existing email",
+          "endpoint": "/auth/register",
+          "method": "POST",
+          "data": {
+            "email": "admin@test.com",
+            "password": "NewPassword123!",
+            "firstName": "Test",
+            "lastName": "User"
+          },
+          "expectedStatus": 409,
+          "expectedError": "Email already exists"
+        }
+      ]
+    },
+    {
+      "name": "Validation Errors",
+      "cases": [
+        {
+          "description": "Login with empty email",
+          "endpoint": "/auth/login",
+          "method": "POST",
+          "data": {
+            "email": "",
+            "password": "validpassword"
+          },
+          "expectedStatus": 400,
+          "expectedError": "Email is required"
+        },
+        {
+          "description": "Register with invalid email format",
+          "endpoint": "/auth/register",
+          "method": "POST",
+          "data": {
+            "email": "notanemail",
+            "password": "ValidPassword123!",
+            "firstName": "Test",
+            "lastName": "User"
+          },
+          "expectedStatus": 400,
+          "expectedError": "Invalid email format"
+        }
+      ]
+    }
+  ],
+  "performance": {
+    "thresholds": {
+      "responseTime": {
+        "login": 2000,
+        "register": 3000,
+        "getUserProfile": 1000,
+        "getAllUsers": 5000
+      },
+      "concurrent": {
+        "maxUsers": 100,
+        "rampUpTime": 60
+      }
+    }
+  }
+}

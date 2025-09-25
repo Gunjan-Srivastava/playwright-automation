@@ -1,8 +1,14 @@
 {
   "compilerOptions": {
+<<<<<<< HEAD
     "target": "ES2020",
     "module": "commonjs",
     "lib": ["ES2020", "DOM"],
+=======
+    "target": "ES2022",
+    "module": "commonjs",
+    "lib": ["ES2022"],
+>>>>>>> 063afb85181e5a23ce105fa4105a0df55f0ea339
     "outDir": "./dist",
     "rootDir": "./",
     "strict": true,
@@ -13,6 +19,7 @@
     "declaration": true,
     "declarationMap": true,
     "sourceMap": true,
+<<<<<<< HEAD
     "moduleResolution": "node",
     "allowSyntheticDefaultImports": true,
     "experimentalDecorators": true,
@@ -24,12 +31,29 @@
     "pages/**/*",
     "utils/**/*",
     "fixtures/**/*",
+=======
+    "baseUrl": "./",
+    "paths": {
+      "@pages/*": ["pages/*"],
+      "@tests/*": ["tests/*"]
+    }
+  },
+  "include": [
+    "pages/**/*",
+    "tests/**/*",
+>>>>>>> 063afb85181e5a23ce105fa4105a0df55f0ea339
     "playwright.config.ts"
   ],
   "exclude": [
     "node_modules",
     "dist",
     "test-results",
+<<<<<<< HEAD
     "reports"
   ]
 }
+=======
+    "playwright-report"
+  ]
+}
+>>>>>>> 063afb85181e5a23ce105fa4105a0df55f0ea339

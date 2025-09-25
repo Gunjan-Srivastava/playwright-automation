@@ -1,0 +1,71 @@
+{
+  "contactForm": {
+    "valid": [
+      {
+        "name": "John Doe",
+        "email": "john.doe@example.com",
+        "subject": "General Inquiry",
+        "message": "This is a test message for the contact form."
+      },
+      {
+        "name": "Jane Smith",
+        "email": "jane.smith@example.com",
+        "subject": "Support Request",
+        "message": "I need help with my account settings."
+      }
+    ],
+    "invalid": [
+      {
+        "name": "",
+        "email": "john.doe@example.com",
+        "subject": "Test",
+        "message": "Test message",
+        "expectedError": "Name is required"
+      },
+      {
+        "name": "John Doe",
+        "email": "invalid-email",
+        "subject": "Test",
+        "message": "Test message",
+        "expectedError": "Please enter a valid email"
+      },
+      {
+        "name": "John Doe",
+        "email": "john.doe@example.com",
+        "subject": "",
+        "message": "Test message",
+        "expectedError": "Subject is required"
+      }
+    ]
+  },
+  "registrationForm": {
+    "valid": {
+      "firstName": "Test",
+      "lastName": "User",
+      "email": "testuser@example.com",
+      "password": "SecurePassword123!",
+      "confirmPassword": "SecurePassword123!",
+      "phoneNumber": "+1234567890",
+      "dateOfBirth": "1990-01-01",
+      "agreeToTerms": true
+    },
+    "invalid": {
+      "passwordMismatch": {
+        "firstName": "Test",
+        "lastName": "User",
+        "email": "testuser@example.com",
+        "password": "SecurePassword123!",
+        "confirmPassword": "DifferentPassword123!",
+        "expectedError": "Passwords do not match"
+      },
+      "weakPassword": {
+        "firstName": "Test",
+        "lastName": "User",
+        "email": "testuser@example.com",
+        "password": "123",
+        "confirmPassword": "123",
+        "expectedError": "Password must be at least 8 characters"
+      }
+    }
+  }
+}
